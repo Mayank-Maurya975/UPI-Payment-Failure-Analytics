@@ -1,191 +1,258 @@
-# UPI Payment Failure Analysis
+
+# UPI Payment Failure & Banking Reliability Analytics
 
 ![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-orange?logo=mysql)
 ![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-yellow?logo=powerbi)
-![pandas](https://img.shields.io/badge/pandas-2.2.2-150458?logo=pandas)
-![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
+![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
 
-An end-to-end Data Analysis project investigating why UPI payments fail — across banks, time windows, states, merchant categories, and transaction types — using 2,70,000 real transaction records, 12 SQL scripts, 10 Python EDA plots, and a 6-page interactive Power BI dashboard benchmarked against official NPCI data.
+## Project Overview
 
----
+An end-to-end data analytics project focused on analyzing UPI payment failures, transaction patterns, and banking reliability using Python, MySQL, and Power BI.
 
-## Business Problem
+The project analyzes 270,000 transaction records to identify failure patterns across banks, transaction amounts, time periods, geographical regions, payment modes, and merchant categories.
 
-UPI processes over 18 billion transactions monthly in India. Even a 6% failure rate translates to hundreds of crores in lost transaction value and significant user trust erosion. This project answers three core questions:
+It demonstrates practical applications of data preprocessing, ETL, SQL analysis, exploratory data analysis (EDA), data visualization, and business intelligence.
 
-1. Which banks have the highest failure rates — and is it time-specific or consistent?
-2. What time windows and transaction amount ranges correlate with elevated failures?
-3. Is failure driven by bank infrastructure, geography, transaction type, or user behaviour?
+## Project Objectives
 
----
+- Analyze UPI transaction success and failure rates.
+- Identify banks with elevated transaction failure rates.
+- Discover high-risk transaction time windows.
+- Analyze geographical and merchant-level transaction patterns.
+- Evaluate transaction values and failed payment amounts.
+- Compare dataset trends with official NPCI statistics.
+- Present analytical findings through an interactive Power BI dashboard.
 
 ## Tech Stack
 
-| Layer | Tool |
+| Category | Technologies |
 |---|---|
-| Language | Python 3.x |
-| Libraries | pandas 2.2.2 · numpy · matplotlib · seaborn 0.13.2 |
+| Programming Language | Python |
 | Database | MySQL 8.0 |
-| Visualization | Power BI Desktop |
-| Data Sources | Kaggle · NPCI Official · Data.Gov.in |
-| Version Control | Git + GitHub |
-| IDE | VS Code · Jupyter Notebook |
+| Data Analysis | Pandas, NumPy |
+| Data Visualization | Matplotlib, Seaborn |
+| Business Intelligence | Power BI, DAX |
+| Data Processing | ETL, Data Cleaning, Data Transformation |
+| Development Tools | VS Code, Jupyter Notebook |
+| Version Control | Git, GitHub |
+| Data Sources | Kaggle, NPCI, Data.gov.in |
 
----
+## Project Highlights
+
+| Metric | Details |
+|---|---|
+| Transaction Records | 270,000 |
+| Dataset Columns | 17 |
+| SQL Scripts | 12 |
+| Python EDA Visualizations | 10 |
+| Power BI Dashboard Pages | 6 |
+| Reusable SQL Views | 6 |
+| Total Transaction Value | ₹34.78 Crore |
+| Overall Failure Rate | 6.07% |
+| Overall Success Rate | 93.93% |
+| Failed Transaction Value | ₹2.08 Crore |
+
+## Project Workflow
+
+```mermaid
+flowchart TD
+    A[Kaggle Transaction Datasets] --> B[Python Data Preprocessing]
+    B --> C[Data Cleaning and Transformation]
+    C --> D[Merged Transaction Dataset]
+    D --> E[MySQL Database]
+    E --> F[SQL Analysis and Views]
+    D --> G[Python Exploratory Data Analysis]
+    F --> H[Power BI Dashboard]
+    I[Official NPCI Statistics] --> H
+    G --> J[Business Insights]
+    H --> J
+```
 
 ## Dataset Overview
 
-| File | Source | Rows | Role |
-|---|---|---|---|
-| upi_transactions_2024.csv | Kaggle (DF1) | 2,50,000 | Primary dataset |
-| UPI_transactions.xlsx | Kaggle (DF2) | 20,000 | Secondary dataset |
-| merged_upi_transactions.csv | Python merge | 2,70,000 | MySQL source |
-| NPCI-Product-Stats-Master_workbook.xlsx | NPCI Official | Aggregated | FY-wise monthly benchmark |
-| NPCI-Ecosystem-Stats-Master_workbook.xlsx | NPCI Official | Aggregated | Bank · State · P2P benchmark |
+| Dataset | Source | Records |
+|---|---|---:|
+| UPI Transactions 2024 | Kaggle | 250,000 |
+| UPI Transactions Excel | Kaggle | 20,000 |
+| Merged Transaction Dataset | Python ETL | 270,000 |
+| NPCI Product Statistics | NPCI | Aggregated |
+| NPCI Ecosystem Statistics | NPCI | Aggregated |
 
-### Schema — merged_upi_transactions.csv (17 columns)
+### Dataset Attributes
 
-| Column | Type | Source |
-|---|---|---|
-| transaction_id | VARCHAR(50) | Both |
-| timestamp | DATETIME | Both |
-| transaction_type | VARCHAR(50) | Both |
-| merchant_category | VARCHAR(100) | DF1 only |
-| amount | DECIMAL(12,2) | Both |
-| status | VARCHAR(20) | Both |
-| sender_age_group | VARCHAR(20) | DF1 only |
-| receiver_age_group | VARCHAR(20) | DF1 only |
-| sender_state | VARCHAR(50) | DF1 only |
-| sender_bank | VARCHAR(100) | Both |
-| receiver_bank | VARCHAR(100) | Both |
-| device_type | VARCHAR(50) | Both |
-| payment_mode | VARCHAR(50) | Both |
-| city | VARCHAR(50) | DF2 only |
-| gender | VARCHAR(20) | DF2 only |
-| purpose | VARCHAR(100) | DF2 only |
-| source_file | VARCHAR(20) | Derived |
+- Transaction ID
+- Timestamp
+- Transaction Type
+- Transaction Amount
+- Transaction Status
+- Merchant Category
+- Sender Bank
+- Receiver Bank
+- Sender State
+- Sender Age Group
+- Receiver Age Group
+- Device Type
+- Payment Mode
+- City
+- Gender
+- Purpose
+- Source File
 
-**NULL pattern:** DF1-only columns carry 20K NULLs (DF2 rows). DF2-only columns carry 2,50,000 NULLs (DF1 rows). Core analytical columns — transaction_id, timestamp, amount, status, sender_bank, receiver_bank — have zero NULLs.
+## Data Cleaning and Preprocessing
 
----
+The data preprocessing workflow includes:
+
+- Importing CSV and Excel datasets using Pandas.
+- Standardizing column names and data formats.
+- Handling missing values and inconsistent records.
+- Converting timestamps into appropriate datetime formats.
+- Combining multiple transaction datasets.
+- Validating essential transaction attributes.
+- Preparing the final dataset for MySQL and Power BI.
+
+## SQL Analysis
+
+The project includes 12 SQL scripts covering database creation, data validation, analytical queries, and reusable reporting views.
+
+| SQL Script | Purpose |
+|---|---|
+| 1_Data_Loading.sql | Database creation and data loading |
+| 2_Data_Validation.sql | Data quality and validation |
+| 3_Overview_analysis.sql | Executive KPIs and transaction overview |
+| 4_Failure_analysis.sql | Payment failure analysis |
+| 5_Bank_analysis.sql | Sender and receiver bank performance |
+| 6_State_analysis.sql | Geographical transaction analysis |
+| 7_Transaction_type_analysis.sql | Transaction type analysis |
+| 8_Time_analysis.sql | Hourly, daily, and monthly patterns |
+| 9_merchant_analysis.sql | Merchant category analysis |
+| 10_Demographic_analysis.sql | Demographic data quality assessment |
+| 11_Views.sql | Reusable SQL views |
+| 12_Final_business_insights.sql | Final business insights |
+
+### SQL Concepts Covered
+
+- Database and table creation
+- Data validation
+- Aggregate functions
+- GROUP BY and HAVING
+- Conditional aggregation
+- CASE statements
+- Date and time functions
+- SQL views
+- KPI calculations
+- Business-oriented analytical queries
+
+## Exploratory Data Analysis
+
+Python was used to explore transaction patterns and visualize relationships between different analytical dimensions.
+
+| Visualization | Analysis |
+|---|---|
+| Status Distribution | Successful vs failed transactions |
+| Bank Failure Rate | Bank-level reliability patterns |
+| Hourly Failure Rate | High-risk transaction hours |
+| Daily Failure Rate | Day-of-week failure patterns |
+| State Failure Rate | Geographical performance |
+| Amount Distribution | Transaction value distribution |
+| Merchant Failure Rate | Merchant category comparison |
+| Transaction Type Failure | Transaction type comparison |
+| Age Group Failure | Demographic pattern assessment |
+| Day-Hour Heatmap | Combined temporal failure patterns |
+
+## Power BI Dashboard
+
+The interactive Power BI dashboard consists of six analytical pages designed to communicate transaction performance and business insights.
+
+### Page 1 — Executive Summary
+
+Provides an overview of transaction volume, success rate, failure rate, transaction value, and overall payment performance.
+
+![Executive Summary](Screenshots/Page%201%20Executive%20Summary.png)
+
+### Page 2 — Bank Analysis
+
+Analyzes sender and receiver bank performance, bank-pair failure rates, transaction volumes, and reliability patterns.
+
+![Bank Analysis](Screenshots/Page%202%20Bank%20Analysis.png)
+
+### Page 3 — Time Analysis
+
+Identifies hourly, daily, and monthly transaction patterns through interactive charts and heatmaps.
+
+![Time Analysis](Screenshots/Page%203%20Time%20Analysis.png)
+
+### Page 4 — State Analysis
+
+Visualizes geographical transaction distribution, state-level failure rates, transaction volumes, and risk patterns.
+
+![State Analysis](Screenshots/Page%204%20State%20Analysis.png)
+
+### Page 5 — Transaction & Merchant Analysis
+
+Evaluates payment performance across transaction types, merchant categories, and payment modes.
+
+![Transaction and Merchant Analysis](Screenshots/Page%205%20Transaction%20%26%20Merchant%20Analysis.png)
+
+### Page 6 — NPCI Benchmark
+
+Presents official NPCI statistics alongside transaction-level analytical findings for broader industry context.
+
+![NPCI Benchmark](Screenshots/Page%206%20NPCI%20Benchmark.png)
 
 ## Key Findings
 
-### Executive KPIs
-- **2,70,000 transactions · ₹34.78 Cr total value · 6.07% overall failure rate · ₹2.08 Cr lost to failures**
-- Average transaction value: ₹1,288
+### Overall Transaction Performance
 
-### Bank Analysis
-- **Axis Bank is the systemic outlier** — worst sender failure rate (7.45%) and worst receiver failure rate (7.60%)
-- Axis → Axis same-bank transfers fail at **15.13%** — 2.5× the dataset average
-- HDFC → ICICI: 12.84% · ICICI → SBI: 11.04%
-- **PNB leads reliability** at 95.11% success rate
-- Banks dominate the cross-dimensional failure leaderboard — no geography, transaction type, or merchant category comes close
+- Analyzed 270,000 transaction records.
+- Total transaction value was approximately ₹34.78 crore.
+- Overall transaction success rate was 93.93%.
+- Overall transaction failure rate was 6.07%.
+- Failed transactions accounted for approximately ₹2.08 crore in attempted transaction value.
 
-### Time Analysis
-- **Monday 4 AM is the single worst window: 24.85% failure rate** — 1 in 4 transactions fails
-- Hours 2–5 AM sustain 9–11% failure — double the daytime average (bank batch processing + maintenance overlap)
-- **Monday failure rate (8.73%) is 84% higher than Sunday (4.75%)**
-- Monthly variation is extremely narrow (5.85%–6.44%) — no seasonal pattern
+### Banking Reliability
 
-### Geographic Analysis
-- **Uttar Pradesh: highest failure rate (5.22%) with 12.05% volume** — High Volume High Risk
-- **Maharashtra: highest volume (14.97%) with below-average failure (4.92%)** — benchmark state
-- Tamil Nadu has the worst failed value percentage (5.41% of transacted ₹)
-- All top-10 states by volume fall below the overall failure average — confirming bank-side, not geography-side, root cause
+- Axis Bank recorded the highest sender and receiver failure rates within the analyzed dataset.
+- Axis-to-Axis transactions recorded a failure rate of 15.13%.
+- Punjab National Bank recorded a success rate of 95.11%.
+- Bank-level failure rates showed greater variation than merchant and transaction-type failure rates.
 
-### Transaction Type & Merchant Analysis
-- All four transaction types fail within a **0.21% band (4.88%–5.09%)** — failure is systemic, not type-driven
-- All ten merchant categories fail within a **0.49% band (4.76%–5.25%)** — same conclusion
-- Recharge worst rate (5.09%) due to third-party telecom API dependency
-- Shopping: highest absolute ₹ loss at ₹39.60 Lac (volume effect)
-- Education: worst failed value % at 5.66%
+### Time-Based Analysis
 
-### Core Conclusion
-> UPI payment failures are **bank-infrastructure-driven**, not use-case, geography, or demographic driven. Axis Bank is the primary systemic outlier. Monday early morning is the peak stress window. The narrow failure bands across all other dimensions point to backend settlement infrastructure as the root cause.
+- Monday at 4 AM recorded the highest observed failure rate of 24.85%.
+- Early morning hours showed elevated transaction failure rates.
+- Monday recorded an 8.73% failure rate compared with 4.75% on Sunday.
+- Monthly failure rates remained relatively consistent.
 
----
+### Geographical Analysis
 
-## Power BI Dashboard — 6 Pages
+- Uttar Pradesh showed a relatively high failure rate among the analyzed states.
+- Maharashtra recorded the highest transaction volume.
+- State-level differences were comparatively smaller than certain bank-level differences.
 
-| Page | Focus | Key Visuals |
-|---|---|---|
-| 1 — Executive Summary | Top-level KPIs and failure overview | 5 KPI cards · Failure by amount range · Bank volume vs failure scatter |
-| 2 — Bank Analysis | Sender/receiver failure rates · pair analysis | Failure rate bar · Receiver comparison · Bank pair heatmap · Market share treemap |
-| 3 — Time Analysis | Hourly and daily failure patterns | Day × Hour heatmap · Hourly line chart · Day-of-week bar · Failed ₹ by hour |
-| 4 — State Analysis | Geographic failure distribution | Filled map · State risk matrix scatter · Top/bottom states bar |
-| 5 — Transaction & Merchant | Type and category failure breakdown | Dual-axis combo · Payment mode donut · Merchant horizontal bar |
-| 6 — NPCI Benchmark | Official macro data vs micro findings | Monthly volume/value trend · Top banks bar · Market share treemap · KPI cards |
+### Merchant and Transaction Analysis
 
-**Design:** Dark fintech theme — canvas `#0D1B2A` · accent cyan `#00C6FF` · danger `#E74C3C` · success `#2ECC71`
+- Transaction-type failure rates ranged between 4.88% and 5.09%.
+- Merchant category failure rates ranged between 4.76% and 5.25%.
+- Recharge transactions recorded the highest failure rate among the analyzed transaction types.
+- Shopping transactions accounted for a substantial portion of failed transaction value.
 
----
+## Business Recommendations
 
-## Dashboard Preview
+Based on the observed dataset patterns:
 
+- Monitor bank-level transaction failure rates.
+- Investigate high-risk bank combinations.
+- Increase monitoring during elevated failure windows.
+- Develop automated reporting for transaction reliability.
+- Track failed transaction values alongside failure percentages.
+- Validate observed patterns using operational banking data before making infrastructure decisions.
 
-**Page 1 — Executive Summary**
-![Page 1 Executive Summary](Screenshots/Page%201%20Executive%20Summary.png)
+## Repository Structure
 
-**Page 2 — Bank Analysis**
-![Page 2 Bank Analysis](Screenshots/Page%202%20Bank%20Analysis.png)
-
-**Page 3 — Time Analysis**
-![Page 3 Time Analysis](Screenshots/Page%203%20Time%20Analysis.png)
-
-**Page 4 — State Analysis**
-![Page 4 State Analysis](Screenshots/Page%204%20State%20Analysis.png)
-
-**Page 5 — Transaction & Merchant Analysis**
-![Page 5 Transaction & Merchant Analysis](Screenshots/Page%205%20Transaction%20%26%20Merchant%20Analysis.png)
-
-**Page 6 — NPCI Benchmark**
-![Page 6 NPCI Benchmark](Screenshots/Page%206%20NPCI%20Benchmark.png)
-
----
-
-
-## SQL Analysis — 12 Scripts
-
-| File | Purpose |
-|---|---|
-| 1_Data_Loading.sql | Database creation · table schema · LOAD DATA INFILE |
-| 2_Data_Validation.sql | NULL checks · empty string fix · status distribution |
-| 3_Overview_analysis.sql | Total KPIs · avg/min/max amount · source breakdown |
-| 4_Failure_analysis.sql | Failure by amount range · payment mode · top failed transactions |
-| 5_Bank_analysis.sql | Sender/receiver failure rates · bank pair analysis · market share |
-| 6_State_analysis.sql | State failure rates · volume share · failed ₹ by state |
-| 7_Transaction_type_analysis.sql | Type distribution · failure rate · failed ₹ by type |
-| 8_Time_analysis.sql | Hourly/daily/monthly failure · Day × Hour combination |
-| 9_merchant_analysis.sql | Category failure rates · failed ₹ · bank × category cross-tab |
-| 10_Demographic_analysis.sql | Documented and dropped — see Data Decisions section |
-| 11_Views.sql | 6 reusable SQL views for Power BI and reporting |
-| 12_Final_business_insights.sql | Executive summary · risk matrix · cross-dimensional leaderboard |
-
----
-
-## Python EDA — 10 Plots
-
-| Plot | Insight |
-|---|---|
-| plot_01_status_distribution | 93.93% success · 6.07% failure confirmed |
-| plot_02_bank_failure_rate | Axis, ICICI, HDFC clearly above avg line |
-| plot_03_hourly_failure_rate | 11 PM–6 AM danger window visible |
-| plot_04_day_failure_rate | Monday spike (8.73%) dominant vs Sunday (4.75%) |
-| plot_05_state_failure_rate | All top-10 states below avg — confirms systemic failure |
-| plot_06_amount_distribution | Both distributions right-skewed · similar mean |
-| plot_07_merchant_failure_rate | Tight 0.49% band — no category is an outlier |
-| plot_08_transaction_type_failure | 0.21% band — failure is type-agnostic |
-| plot_09_age_group_failure | 0.29% band — age is not a failure driver |
-| plot_10_day_hour_heatmap | Monday 4 AM: 24.8% — single worst cell in dataset |
-
----
-
-## Folder Structure
-
-```
-UPI-Payment-Failure-Analysis/
+```text
+UPI-Payment-Failure-Analytics/
 │
 ├── README.md
 │
@@ -195,10 +262,10 @@ UPI-Payment-Failure-Analysis/
 ├── Datasets/
 │   ├── Kaggle/
 │   │   └── Cleaned/
-│   │        └── Datasets.zip
+│   │       └── Datasets.zip
 │   └── NPCI/
-│        ├── NPCI-Ecosystem-Stats-Master_workbook.xlsx
-│        └── NPCI-Product-Stats-Master_workbook.xlsx
+│       ├── NPCI-Ecosystem-Stats-Master_workbook.xlsx
+│       └── NPCI-Product-Stats-Master_workbook.xlsx
 │
 ├── MySQL/
 │   ├── 1_Data_Loading.sql
@@ -214,80 +281,142 @@ UPI-Payment-Failure-Analysis/
 │   ├── 11_Views.sql
 │   └── 12_Final_business_insights.sql
 │
-└── Python/
-   ├── Data Preprocessing.ipynb
-   ├── EDA.ipynb
-   └── Plots/
-       ├── plot_01_status_distribution.png
-       ├── plot_02_bank_failure_rate.png
-       ├── plot_03_hourly_failure_rate.png
-       ├── plot_04_day_failure_rate.png
-       ├── plot_05_state_failure_rate.png
-       ├── plot_06_amount_distribution.png
-       ├── plot_07_merchant_failure_rate.png
-       ├── plot_08_transaction_type_failure.png
-       ├── plot_09_age_group_failure.png
-       └── plot_10_day_hour_heatmap.png
+├── Python/
+│   ├── Data Preprocessing.ipynb
+│   ├── EDA.ipynb
+│   └── Plots/
+│
+└── Screenshots/
+    ├── Page 1 Executive Summary.png
+    ├── Page 2 Bank Analysis.png
+    ├── Page 3 Time Analysis.png
+    ├── Page 4 State Analysis.png
+    ├── Page 5 Transaction & Merchant Analysis.png
+    └── Page 6 NPCI Benchmark.png
 ```
 
----
+## Installation and Setup
 
-## How to Run
-
-### MySQL Setup
-
-```sql
--- 1. Create database and table
-SOURCE MySQL/1_Data_Loading.sql;
-
--- 2. Validate data and fix nulls
-SOURCE MySQL/2_Data_Validation.sql;
-
--- 3. Run analysis scripts in order (3 through 12)
-SOURCE MySQL/3_Overview_analysis.sql;
--- ... continue through 12_Final_business_insights.sql
-```
-
-> Update the file path in `1_Data_Loading.sql` to match your MySQL upload directory before running LOAD DATA INFILE.
-
-### Python Setup
+### 1. Clone the Repository
 
 ```bash
-pip install pandas numpy matplotlib seaborn openpyxl
+git clone https://github.com/Mayank-Maurya975/UPI-Payment-Failure-Analytics.git
+
+cd UPI-Payment-Failure-Analytics
 ```
 
-Run notebooks in order:
-1. `Data Preprocessing.ipynb` — cleaning, merging, export
-2. `EDA.ipynb` — all 10 plots
+### 2. Install Python Dependencies
 
-### Power BI
+```bash
+pip install pandas numpy matplotlib seaborn openpyxl jupyter
+```
 
-Open `Dashboard/UPI_Payment_Failure_Analysis.pbix` in Power BI Desktop.
-Update data source paths if prompted (MySQL connection string + NPCI file paths).
+### 3. Run Python Notebooks
+
+Open Jupyter Notebook:
+
+```bash
+jupyter notebook
+```
+
+Run the following notebooks in sequence:
+
+1. `Python/Data Preprocessing.ipynb`
+2. `Python/EDA.ipynb`
+
+### 4. Configure MySQL
+
+- Install MySQL Server and MySQL Workbench.
+- Extract the dataset ZIP file.
+- Update the dataset path in the data loading script.
+- Execute the SQL scripts in numerical order.
+
+```sql
+SOURCE MySQL/1_Data_Loading.sql;
+SOURCE MySQL/2_Data_Validation.sql;
+SOURCE MySQL/3_Overview_analysis.sql;
+```
+
+Continue executing the remaining SQL scripts through `12_Final_business_insights.sql`.
+
+### 5. Open Power BI Dashboard
+
+- Install Microsoft Power BI Desktop.
+- Open `Dashboard/UPI_Payment_Failure_Analysis.pbix`.
+- Update MySQL and Excel data source connections.
+- Refresh the dataset.
+- Explore the interactive dashboard.
+
+## Skills Demonstrated
+
+- Python Programming
+- SQL and MySQL
+- Data Cleaning and Transformation
+- ETL Pipeline
+- Exploratory Data Analysis
+- Data Modeling
+- Statistical Analysis
+- Power BI Dashboard Development
+- DAX Calculations
+- KPI Development
+- Business Intelligence
+- Data Storytelling
+- Financial Data Analytics
+- Git and GitHub
+
+## Data Limitations
+
+- The Kaggle datasets contain synthetic characteristics and should not be treated as verified real-world banking transaction records.
+- Demographic attributes from the secondary dataset contain uniform distributions and generation artifacts.
+- Demographic findings are excluded from major business conclusions.
+- NPCI aggregated statistics are maintained separately from transaction-level datasets.
+- Observed bank-level and time-based patterns represent dataset findings rather than verified operational banking performance.
+- Failed transaction value represents attempted payment amounts, not confirmed financial losses.
+- Further validation with authentic operational data is necessary to establish root causes.
+
+## Future Enhancements
+
+- Automated ETL pipeline using Python.
+- Real-time transaction monitoring dashboard.
+- Machine learning-based transaction failure prediction.
+- Automated anomaly detection.
+- Scheduled data refresh and reporting.
+- Integration with cloud databases.
+- Banking reliability alert system.
+
+## Data Sources
+
+- [Kaggle](https://www.kaggle.com/)
+- [National Payments Corporation of India](https://www.npci.org.in/)
+- [Open Government Data Platform India](https://www.data.gov.in/)
+
+## Project Reference & Acknowledgement
+
+This portfolio project is based on the original UPI Payment Failure Analysis project by Abhijeet Lahade.
+
+Original repository:
+[UPI Payment Failure Analysis](https://github.com/Abhijeet-109/UPI-Payment-Failure-Analysis)
+
+Credit to the original author for the foundational project structure and analytical approach.
+
+## About Me
+
+### Mayank Maurya
+
+Computer Science Engineering Student | Chandigarh University
+
+Aspiring Data Analyst with an interest in Python, SQL, Power BI, Excel, Data Analytics, Business Intelligence, and Machine Learning.
+
+I am focused on developing practical analytical skills and exploring data-driven solutions to real-world business problems.
+
+[![GitHub](https://img.shields.io/badge/GitHub-Mayank--Maurya975-181717?logo=github)](https://github.com/Mayank-Maurya975)
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visit%20Website-00C7B7?logo=netlify)](https://mayank-maurya-portfolio.netlify.app/)
+
+[![Email](https://img.shields.io/badge/Email-Contact%20Me-EA4335?logo=gmail)](mailto:mayankmaurya359@gmail.com)
 
 ---
 
-## Data Decisions & Limitations
+If you find this project useful, consider giving the repository a star.
 
-**Demographic analysis dropped (10_Demographic_analysis.sql):** The gender and purpose columns exist only in the secondary dataset (20K rows). That dataset shows exactly 10K Male / 10K Female and exactly 4K rows per purpose — uniform synthetic distributions. A 20% flat failure rate for gender and 100%/0% split for purpose confirmed these are generation artifacts, not real behavioral signals. Including them would produce misleading conclusions.
-
-**NPCI data isolated:** NPCI and Data.Gov files are not merged into MySQL. They connect directly to Power BI as separate data sources with no relationships to the main fact table — preventing cross-contamination of micro transaction-level analysis with macro aggregated benchmarks.
-
-**Monthly variation excluded from conclusions:** The monthly failure rate range (5.85%–6.44%) is too narrow and consistent to reflect real seasonality — it is a characteristic of the Kaggle dataset's synthetic generation. No seasonal conclusions are drawn.
-
-**DF2 demographic columns (city, gender, purpose):** These exist only in the 20K secondary dataset. They are loaded into the schema to maintain structural integrity but are excluded from all analytical conclusions.
-
----
-
-## Author
-
-**Abhijeet Lahade**
-MCA — Data Science Specialization 
-
-[![GitHub](https://img.shields.io/badge/GitHub-Abhijeet--109-black?logo=github)](https://github.com/Abhijeet-109)
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-abhijeet--lahade09-blue?logo=linkedin)](https://www.linkedin.com/in/abhijeet-lahade09)
-
----
-
-*Stack: Python · pandas · seaborn · MySQL · Power BI · NPCI Official Data*
+**Python | SQL | MySQL | Power BI | Data Analytics | Business Intelligence**
